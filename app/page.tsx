@@ -4,21 +4,21 @@ import { useMemo, useState } from "react";
 
 const models = [
   { name: "Logistic Regression", cv: 0.642, precision: 0.438, recall: 0.837, f1: 0.575, ap: 0.650, auc: 0.898, color: "blue" },
-  { name: "Hist Gradient Boosting", cv: 0.596, precision: 0.667, recall: 0.457, f1: 0.542, ap: 0.621, auc: 0.884, color: "violet" },
-  { name: "Random Forest", cv: 0.593, precision: 0.528, recall: 0.707, f1: 0.605, ap: 0.603, auc: 0.881, color: "teal" },
-  { name: "Decision Tree", cv: 0.526, precision: 0.361, recall: 0.663, f1: 0.467, ap: 0.463, auc: 0.816, color: "orange" },
+  { name: "Hist Gradient Boosting", cv: 0.596, precision: 0.656, recall: 0.457, f1: 0.538, ap: 0.618, auc: 0.886, color: "violet" },
+  { name: "Random Forest", cv: 0.587, precision: 0.497, recall: 0.815, f1: 0.617, ap: 0.603, auc: 0.884, color: "teal" },
+  { name: "Decision Tree", cv: 0.523, precision: 0.361, recall: 0.663, f1: 0.467, ap: 0.463, auc: 0.816, color: "orange" },
 ];
 
 const features = [
   { name: "License utilization", score: 0.19 },
   { name: "Customer satisfaction (CSAT)", score: 0.16 },
-  { name: "QBR attendance", score: 0.13 },
-  { name: "Days to renewal", score: 0.11 },
-  { name: "Customer tier", score: 0.08 },
+  { name: "QBR attendance", score: 0.038 },
+  { name: "Days to renewal", score: 0.019 },
+  { name: "Customer tier", score: 0.019 },
 ];
 
-const raw = "https://raw.githubusercontent.com/BPasupathy/enterprise-saas-churn-prediction/main";
-const repo = "https://github.com/BPasupathy/enterprise-saas-churn-prediction";
+const raw = "https://raw.githubusercontent.com/BPasupathy/enterprise-saas-churn-prediction/capstone/reviewer-feedback-improvements";
+const repo = "https://github.com/BPasupathy/enterprise-saas-churn-prediction/tree/capstone/reviewer-feedback-improvements";
 
 function Metric({ label, value, note }: { label: string; value: string; note: string }) {
   return <div className="metric"><span className="metric-label">{label}</span><strong>{value}</strong><span className="metric-note">{note}</span></div>;
@@ -42,7 +42,7 @@ export default function Home() {
           <div className="eyebrow"><span className="pulse" /> CAPSTONE PROJECT 24.1 <span className="eyebrow-divider">/</span> ANALYTICS OVERVIEW</div>
           <h1>Understand churn.<br/><em>Protect recurring revenue.</em></h1>
           <p className="hero-description">An end-to-end machine learning study exploring the signals associated with enterprise SaaS customer churn and how Customer Success teams can prioritize proactive account reviews.</p>
-          <div className="hero-actions"><a className="primary-button" href="#models">Explore model results <span>↘</span></a><a className="text-button" href={repo + "/blob/main/README.md"} target="_blank" rel="noreferrer">Read the project report ↗</a></div>
+          <div className="hero-actions"><a className="primary-button" href="#models">Explore model results <span>↘</span></a><a className="text-button" href={repo + "/blob/capstone/reviewer-feedback-improvements/README.md"} target="_blank" rel="noreferrer">Read the project report ↗</a></div>
           <div className="hero-meta"><span>AUTHOR <b>Pasupathy Balagurunathan</b></span><span>DATASET <b>3,000 simulated accounts</b></span></div>
         </div>
         <div className="hero-visual" aria-label="Illustrative churn risk signal visualization">
@@ -92,13 +92,13 @@ export default function Home() {
       <section className="section methodology-section" id="methodology">
         <div className="section-heading"><div><div className="eyebrow">03 / ANALYTICAL WORKFLOW</div><h2>From raw data to recommendations.</h2><p>A reproducible notebook-based workflow, with the report and generated artifacts maintained in the same repository.</p></div></div>
         <div className="workflow">
-          {[["01","Business understanding & EDA","Audit the dataset, explore class balance, distributions and relationships."],["02","Feature preparation","Clean data, handle missing values, encode categories and prepare train/test splits."],["03","Model training & evaluation","Train four classifiers, tune hyperparameters and evaluate holdout performance."],["04","Inferential analysis","Test group differences and categorical associations; interpret findings with limitations."]].map((step) => <a className="workflow-step" key={step[0]} href={repo + "/blob/main/notebooks/" + (step[0] === "01" ? "01_business_understanding_and_eda.ipynb" : step[0] === "02" ? "02_feature_preparation.ipynb" : step[0] === "03" ? "03_model_training_and_evaluation.ipynb" : "04_inferential_analysis.ipynb")} target="_blank" rel="noreferrer"><span className="step-no">{step[0]}</span><div><h3>{step[1]}</h3><p>{step[2]}</p></div><span className="step-arrow">↗</span></a>)}
+          {[["01","Business understanding & EDA","Audit the dataset, explore class balance, distributions and relationships."],["02","Feature preparation","Clean data, handle missing values, encode categories and prepare train/test splits."],["03","Model training & evaluation","Train four classifiers, tune hyperparameters and evaluate holdout performance."],["04","Inferential analysis","Test group differences and categorical associations; interpret findings with limitations."]].map((step) => <a className="workflow-step" key={step[0]} href={repo + "/blob/capstone/reviewer-feedback-improvements/notebooks/" + (step[0] === "01" ? "01_business_understanding_and_eda.ipynb" : step[0] === "02" ? "02_feature_preparation.ipynb" : step[0] === "03" ? "03_model_training_and_evaluation.ipynb" : "04_inferential_analysis.ipynb")} target="_blank" rel="noreferrer"><span className="step-no">{step[0]}</span><div><h3>{step[1]}</h3><p>{step[2]}</p></div><span className="step-arrow">↗</span></a>)}
         </div>
       </section>
 
-      <section className="recommendation"><div className="eyebrow">04 / BUSINESS APPLICATION</div><h2>Turn risk signals into<br/><em>structured account action.</em></h2><p>For a real SaaS business, combine validated risk indicators with ARR at risk, renewal timing and Customer Success capacity. Use model scores to prompt human-led account reviews, then measure incremental retained ARR against intervention cost.</p><a href={repo + "/blob/main/README.md"} target="_blank" rel="noreferrer">Read recommendations and limitations ↗</a></section>
+      <section className="recommendation"><div className="eyebrow">04 / BUSINESS APPLICATION</div><h2>Turn risk signals into<br/><em>structured account action.</em></h2><p>For a real SaaS business, combine validated risk indicators with ARR at risk, renewal timing and Customer Success capacity. Use model scores to prompt human-led account reviews, then measure incremental retained ARR against intervention cost.</p><a href={repo + "/blob/capstone/reviewer-feedback-improvements/README.md"} target="_blank" rel="noreferrer">Read recommendations and limitations ↗</a></section>
 
-      <section className="resources"><div><span className="eyebrow">PROJECT RESOURCES</span><h2>Explore the underlying work.</h2></div><div className="resource-links"><a href={repo + "/blob/main/README.md"} target="_blank" rel="noreferrer">Project report <span>↗</span></a><a href={repo + "/tree/main/notebooks"} target="_blank" rel="noreferrer">Executed notebooks <span>↗</span></a><a href={raw + "/data/raw/enterprise_saas_churn_synthetic.csv"} target="_blank" rel="noreferrer">Synthetic dataset <span>↓</span></a><a href={repo + "/tree/main/data/processed"} target="_blank" rel="noreferrer">Processed results <span>↗</span></a><a href={repo + "/tree/main/images"} target="_blank" rel="noreferrer">EDA and model charts <span>↗</span></a></div></section>
+      <section className="resources"><div><span className="eyebrow">PROJECT RESOURCES</span><h2>Explore the underlying work.</h2></div><div className="resource-links"><a href={repo + "/blob/main/README.md"} target="_blank" rel="noreferrer">Project report <span>↗</span></a><a href={repo + "/tree/capstone/reviewer-feedback-improvements/notebooks"} target="_blank" rel="noreferrer">Executed notebooks <span>↗</span></a><a href={raw + "/data/raw/enterprise_saas_churn_synthetic.csv"} target="_blank" rel="noreferrer">Synthetic dataset <span>↓</span></a><a href={repo + "/tree/capstone/reviewer-feedback-improvements/data/processed"} target="_blank" rel="noreferrer">Processed results <span>↗</span></a><a href={repo + "/tree/capstone/reviewer-feedback-improvements/images"} target="_blank" rel="noreferrer">EDA and model charts <span>↗</span></a></div></section>
       <footer><a className="brand" href="#"><span className="brand-mark">S</span><span>Signal<span className="brand-muted"> / SaaS Intelligence</span></span></a><span>CAPSTONE PROJECT 24.1 · SYNTHETIC DATA · 2026</span><a href={repo} target="_blank" rel="noreferrer">SOURCE ON GITHUB ↗</a></footer>
     </main>
   );
