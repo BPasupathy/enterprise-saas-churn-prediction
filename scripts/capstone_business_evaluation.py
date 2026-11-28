@@ -8,7 +8,6 @@ capacity is applied only after selecting the model on training CV results.
 """
 from pathlib import Path
 import json
-import warnings
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -88,21 +87,21 @@ models = {
     "Decision Tree": (
         DecisionTreeClassifier(class_weight="balanced", random_state=42),
         {"model__max_depth": [3, 5, 8, None],
-         "model__min_samples_leaf": [5, 10, 25],
-         "model__criterion": ["gini", "entropy"]},
+         "model__min_samples_leaf": [10, 25],
+         "model__criterion": ["gini"]},
     ),
     "Random Forest": (
         RandomForestClassifier(class_weight="balanced", random_state=42, n_jobs=1),
         {"model__n_estimators": [100, 200],
-         "model__max_depth": [6, 12, None],
+         "model__max_depth": [8, None],
          "model__min_samples_leaf": [5, 10],
-         "model__max_features": ["sqrt", 0.8]},
+         "model__max_features": ["sqrt"]},
     ),
     "Hist Gradient Boosting": (
         HistGradientBoostingClassifier(random_state=42),
-        {"model__learning_rate": [0.03, 0.05, 0.1],
+        {"model__learning_rate": [0.03, 0.1],
          "model__max_iter": [80, 150],
-         "model__max_leaf_nodes": [7, 15, 31],
+         "model__max_leaf_nodes": [7, 15],
          "model__l2_regularization": [0.0, 1.0]},
     ),
 }
@@ -111,7 +110,7 @@ for name, (estimator, grid) in models.items():
     pipe = Pipeline([("preprocess", prep), ("model", estimator)])
     search = GridSearchCV(
         pipe, grid, scoring="average_precision", cv=cv,
-        n_jobs=-1, refit=True, return_train_score=False,
+        n_jobs=1, refit=True, return_train_score=False,
     )
     search.fit(X_train, y_train)
     searches[name] = search
