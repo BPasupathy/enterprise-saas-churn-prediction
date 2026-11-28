@@ -1,0 +1,15 @@
+{
+  "selected_model": "Logistic Regression",
+  "selection_metric": "3-fold training CV Average Precision",
+  "holdout_accounts": 600,
+  "review_capacity_pct": 10,
+  "accounts_reviewed": 60,
+  "actual_churners_in_holdout": 92,
+  "churners_captured_in_top10": 41,
+  "top10_precision": 0.6833333333333333,
+  "churner_capture_rate": 0.44565217391304346,
+  "total_holdout_churn_arr_usd": 50193572,
+  "top10_captured_churn_arr_usd": 17424589,
+  "churn_arr_capture_rate": 0.34714781805128353,
+  "assumption_note": "Captured churn ARR is exposure identified, not retained ARR or causal impact."
+}
