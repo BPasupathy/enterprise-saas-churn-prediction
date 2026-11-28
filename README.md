@@ -140,6 +140,28 @@ It writes:
 - `data/processed/retention_value_scenarios.csv`
 - `images/capacity_arr_capture.png`
 
+### Executed results
+
+The supplementary script was executed successfully against the retained 3,000-row synthetic dataset (80/20 stratified split; 600 holdout accounts). Model selection used 3-fold stratified CV on the training partition only. The top-10% policy was then applied to the holdout ranking.
+
+| Model | CV Average Precision | Holdout Precision | Holdout Recall | Holdout F1 | Holdout Average Precision |
+|---|---:|---:|---:|---:|---:|
+| Logistic Regression | **0.642** | 0.455 | **0.880** | 0.600 | **0.648** |
+| Hist Gradient Boosting | 0.622 | **0.683** | 0.446 | 0.539 | 0.648 |
+| Random Forest | 0.599 | 0.537 | 0.707 | **0.610** | 0.605 |
+| Decision Tree | 0.526 | 0.361 | 0.663 | 0.467 | 0.463 |
+| Dummy (most frequent) | — | 0.000 | 0.000 | 0.000 | 0.153 |
+
+At 10% review capacity, the model ranked 60 of 600 holdout accounts for CSM review. Of 92 actual simulated churners, 41 were in the top-ranked group: **68.3% precision and 44.6% churner capture**. Those 41 accounts represented **$17.42M of the $50.19M total holdout churn ARR exposure**, or **34.7% of churn ARR exposure**.
+
+| Assumed intervention success | Illustrative potential retained ARR |
+|---:|---:|
+| 10% | $1.74M |
+| 20% | $3.48M |
+| 30% | $5.23M |
+
+These intervention values are sensitivity scenarios only. They are not measured retention outcomes, and no claim is made that the flagged ARR would actually be saved. The 10% rule is a fixed capacity policy; the final holdout was not used to tune a probability threshold. Full outputs are committed in `data/processed/capacity_*.csv`, `capacity_review_summary.json` and `retention_value_scenarios.csv`.
+
 The top-10% policy is a fixed operating-capacity rule, not a probability threshold tuned on the holdout. It reports (a) the number and percentage of holdout churners captured, (b) ARR belonging to captured churn-positive accounts, and (c) the share of all holdout churn ARR identified. **Identified churn ARR is exposure, not retained revenue.** The scenario table multiplies identified churn ARR by assumed intervention success rates; these are sensitivity scenarios, not observed lift, realized savings or causal estimates. Net value requires separately measured intervention cost.
 
 ### Proposed Customer Success review policy
