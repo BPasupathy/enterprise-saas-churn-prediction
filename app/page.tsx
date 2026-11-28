@@ -18,7 +18,7 @@ const features = [
 ];
 
 const raw = "https://raw.githubusercontent.com/BPasupathy/enterprise-saas-churn-prediction/capstone/reviewer-feedback-improvements";
-const repo = "https://github.com/BPasupathy/enterprise-saas-churn-prediction/tree/capstone/reviewer-feedback-improvements";
+const repo = "https://github.com/BPasupathy/enterprise-saas-churn-prediction";
 
 function Metric({ label, value, note }: { label: string; value: string; note: string }) {
   return <div className="metric"><span className="metric-label">{label}</span><strong>{value}</strong><span className="metric-note">{note}</span></div>;
@@ -98,7 +98,7 @@ export default function Home() {
 
       <section className="recommendation"><div className="eyebrow">04 / BUSINESS APPLICATION</div><h2>Turn risk signals into<br/><em>structured account action.</em></h2><p>For a real SaaS business, combine validated risk indicators with ARR at risk, renewal timing and Customer Success capacity. Use model scores to prompt human-led account reviews, then measure incremental retained ARR against intervention cost.</p><a href={repo + "/blob/capstone/reviewer-feedback-improvements/README.md"} target="_blank" rel="noreferrer">Read recommendations and limitations ↗</a></section>
 
-      <section className="resources"><div><span className="eyebrow">PROJECT RESOURCES</span><h2>Explore the underlying work.</h2></div><div className="resource-links"><a href={repo + "/blob/main/README.md"} target="_blank" rel="noreferrer">Project report <span>↗</span></a><a href={repo + "/tree/capstone/reviewer-feedback-improvements/notebooks"} target="_blank" rel="noreferrer">Executed notebooks <span>↗</span></a><a href={raw + "/data/raw/enterprise_saas_churn_synthetic.csv"} target="_blank" rel="noreferrer">Synthetic dataset <span>↓</span></a><a href={repo + "/tree/capstone/reviewer-feedback-improvements/data/processed"} target="_blank" rel="noreferrer">Processed results <span>↗</span></a><a href={repo + "/tree/capstone/reviewer-feedback-improvements/images"} target="_blank" rel="noreferrer">EDA and model charts <span>↗</span></a></div></section>
+      <section className="resources"><div><span className="eyebrow">PROJECT RESOURCES</span><h2>Explore the underlying work.</h2></div><div className="resource-links"><a href={repo + "/blob/capstone/reviewer-feedback-improvements/README.md"} target="_blank" rel="noreferrer">Project report <span>↗</span></a><a href={repo + "/tree/capstone/reviewer-feedback-improvements/notebooks"} target="_blank" rel="noreferrer">Executed notebooks <span>↗</span></a><a href={raw + "/data/raw/enterprise_saas_churn_synthetic.csv"} target="_blank" rel="noreferrer">Synthetic dataset <span>↓</span></a><a href={repo + "/tree/capstone/reviewer-feedback-improvements/data/processed"} target="_blank" rel="noreferrer">Processed results <span>↗</span></a><a href={repo + "/tree/capstone/reviewer-feedback-improvements/images"} target="_blank" rel="noreferrer">EDA and model charts <span>↗</span></a></div></section>
       <footer><a className="brand" href="#"><span className="brand-mark">S</span><span>Signal<span className="brand-muted"> / SaaS Intelligence</span></span></a><span>CAPSTONE PROJECT 24.1 · SYNTHETIC DATA · 2026</span><a href={repo} target="_blank" rel="noreferrer">SOURCE ON GITHUB ↗</a></footer>
     </main>
   );
