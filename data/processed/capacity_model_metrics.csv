@@ -1,0 +1,6 @@
+model,cv_average_precision,precision,recall,f1,average_precision,roc_auc,best_params
+Logistic Regression,0.641849,0.455056,0.880435,0.600000,0.648135,0.896974,"{""model__C"": 0.01, ""model__solver"": ""lbfgs""}"
+Hist Gradient Boosting,0.621517,0.683333,0.445652,0.539474,0.647808,0.889742,"{""model__l2_regularization"": 0.0, ""model__learning_rate"": 0.03, ""model__max_iter"": 150, ""model__max_leaf_nodes"": 7}"
+Random Forest,0.598563,0.537190,0.706522,0.610329,0.605249,0.879472,"{""model__max_depth"": null, ""model__max_features"": ""sqrt"", ""model__min_samples_leaf"": 10, ""model__n_estimators"": 100}"
+Decision Tree,0.526290,0.360947,0.663043,0.467433,0.463084,0.816009,"{""model__criterion"": ""gini"", ""model__max_depth"": 5, ""model__min_samples_leaf"": 25}"
+Dummy (most frequent),,0.000000,0.000000,0.000000,0.153333,,strategy=most_frequent
